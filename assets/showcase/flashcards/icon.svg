@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- Background: #EAE6DC (cream) -->
+  <rect width="108" height="108" fill="#EAE6DC"/>
+
+  <!-- Top card: #4A5170 (purple-blue) - rounded rectangle -->
+  <!-- Path from ic_launcher_foreground.xml first path: M46,34L72,34A6,6 0,0 1,78 40L78,55A6,6 0,0 1,72 61L46,61A6,6 0,0 1,40 55L40,40A6,6 0,0 1,46 34z -->
+  <path d="M46,34 L72,34 A6,6 0 0 1 78,40 L78,55 A6,6 0 0 1 72,61 L46,61 A6,6 0 0 1 40,55 L40,40 A6,6 0 0 1 46,34 Z" fill="#4A5170"/>
+
+  <!-- Bottom card: #1B2138 (dark navy) - rounded rectangle -->
+  <!-- Path from ic_launcher_foreground.xml second path: M36,45L62,45A6,6 0,0 1,68 51L68,66A6,6 0,0 1,62 72L36,72A6,6 0,0 1,30 66L30,51A6,6 0,0 1,36 45z -->
+  <path d="M36,45 L62,45 A6,6 0 0 1 68,51 L68,66 A6,6 0 0 1 62,72 L36,72 A6,6 0 0 1 30,66 L30,51 A6,6 0 0 1 36,45 Z" fill="#1B2138"/>
+</svg>

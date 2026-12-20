@@ -1,503 +1,1911 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clark Gabriel E. Samson — Android Engineer</title>
-  <meta name="description" content="Android engineer in Tokyo. Six years building Android apps and supporting the Android enterprise platform — now building native apps and studying Japanese.">
+  <title>Clark Gabriel E. Samson · Android Engineer</title>
+  <meta name="description" content="Android engineer in Tokyo. Six years building Android apps and supporting Android Enterprise. Now building native apps with Kotlin and Jetpack Compose while studying Japanese.">
+
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root{
-      --ink-900:#0b1220;
-      --ink-800:#0f1830;
-      --grid-line:#293952;
-      --paper:#e9e6da;
-      --muted:#a4b0c5;
-      --amber:#e8a33d;
-      --teal:#5fc3b8;
-      --font-display:'IBM Plex Sans', sans-serif;
-      --font-body:'IBM Plex Sans', sans-serif;
-      --font-mono:'IBM Plex Mono', monospace;
-      --maxw:1080px;
-      --space:8px;
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEAE0;
+      --surface-nav: rgba(255, 255, 255, 0.78);
+      --ink: #181B24;
+      --muted: #586070;
+      --border: rgba(24, 27, 36, 0.09);
+      --border-strong: rgba(24, 27, 36, 0.16);
+      --accent: #C85A32;
+      --accent-hover: #B24A24;
+      --accent-soft: rgba(200, 90, 50, 0.11);
+      --teal: #2B6B62;
+      --teal-soft: rgba(43, 107, 98, 0.10);
+
+      --card-kanako-a: #E5EFE1;
+      --card-kanako-b: #F5F1E6;
+      --card-neoglide-a: #E3EAF3;
+      --card-neoglide-b: #F1F4F8;
+      --card-pocketdex-a: #F4E6DF;
+      --card-pocketdex-b: #EDE9E0;
+      --card-flashcards-a: #ECE7DC;
+      --card-flashcards-b: #E1E4EE;
+
+      --shadow-card: 0 1px 2px rgba(24, 27, 36, 0.04), 0 10px 28px -12px rgba(24, 27, 36, 0.09);
+      --shadow-nav: 0 8px 32px -8px rgba(24, 27, 36, 0.14), 0 1px 2px rgba(24, 27, 36, 0.05);
+      --shadow-phone: 0 18px 36px -14px rgba(18, 22, 32, 0.34), 0 4px 10px -4px rgba(18, 22, 32, 0.18);
+      --shadow-btn: 0 8px 20px -8px rgba(200, 90, 50, 0.45);
+      --logo-filter: brightness(0) saturate(100%) opacity(0.78);
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --maxw: 1120px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *,*::before,*::after{box-sizing:border-box;}
-    html{scroll-behavior:smooth; scroll-padding-top:96px;}
-    @media (prefers-reduced-motion: reduce){
-      html{scroll-behavior:auto;}
-      *,*::before,*::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+    html[data-theme="dark"] {
+      --bg: #121419;
+      --surface: #1A1E26;
+      --surface-soft: #222732;
+      --surface-nav: rgba(26, 30, 38, 0.80);
+      --ink: #F3EFE7;
+      --muted: #A4ACB9;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #E88B5A;
+      --accent-hover: #F2A074;
+      --accent-soft: rgba(232, 139, 90, 0.14);
+      --teal: #64C2B5;
+      --teal-soft: rgba(100, 194, 181, 0.12);
+
+      --card-kanako-a: #1F2A22;
+      --card-kanako-b: #26251F;
+      --card-neoglide-a: #1E2531;
+      --card-neoglide-b: #232833;
+      --card-pocketdex-a: #2E211D;
+      --card-pocketdex-b: #252220;
+      --card-flashcards-a: #24242A;
+      --card-flashcards-b: #1E2232;
+
+      --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.25), 0 14px 36px -14px rgba(0, 0, 0, 0.45);
+      --shadow-nav: 0 12px 36px -10px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      --shadow-phone: 0 22px 42px -14px rgba(0, 0, 0, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+      --shadow-btn: 0 10px 24px -10px rgba(232, 139, 90, 0.45);
+      --logo-filter: brightness(0) invert(0.88);
     }
 
-    body{
-      margin:0;
-      background:var(--ink-900);
-      border-bottom:1px solid var(--grid-line);
-      color:var(--paper);
-      font-family:var(--font-body);
-      font-size:16px;
-      line-height:1.6;
-      -webkit-font-smoothing:antialiased;
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
     }
 
-    a{color:var(--amber); text-decoration:none;}
-    a:hover{text-decoration:underline;}
-    :focus-visible{outline:3px solid var(--amber); outline-offset:4px;}
-    button{font:inherit; cursor:pointer;}
-    .skip-link{position:absolute; top:8px; left:16px; z-index:100; padding:8px 16px; background:var(--paper); color:var(--ink-900); transform:translateY(-200%);}
-    .skip-link:focus{transform:none;}
-
-    .wrap{max-width:var(--maxw); margin:0 auto; padding:0 calc(var(--space) * 3);}
-
-    .eyebrow{font-size:16px; color:var(--muted); margin:0 0 24px;}
-    h1,h2,h3{font-family:var(--font-display); font-weight:600; margin:0; letter-spacing:-.01em;}
-
-    /* ---------- NAV ---------- */
-    header.site-nav{
-      position:sticky; top:0; z-index:50;
-      background:var(--ink-900);
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
-    .nav-inner{
-      max-width:var(--maxw); margin:0 auto; padding:16px 24px;
-      display:flex; align-items:center; justify-content:space-between; gap:16px;
+
+    img { display: block; max-width: 100%; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
     }
-    .brand{font:13px var(--font-mono); color:var(--paper);}
-    .brand b{font-weight:500; color:var(--amber);}
-    .brand small{display:block; color:var(--muted); font-size:12px;}
-    nav.links{display:flex; gap:24px; font:13px var(--font-mono);}
-    nav.links a{padding:8px 0;}
-    nav.links a{color:var(--muted);}
-    nav.links a:hover{color:var(--amber);}
-    .nav-toggle{display:none;}
-    .mobile-nav{display:none;}
+    a:hover { color: var(--accent-hover); }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+      transform: translateY(-220%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    /* ---------- FLOATING PILL NAV ---------- */
+    .nav-shell {
+      position: sticky;
+      top: 16px;
+      z-index: 90;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    header.site-nav {
+      pointer-events: auto;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 8px 10px 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 999px;
+      background: var(--surface-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-nav);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      padding: 6px 4px;
+    }
+    .brand:hover { color: var(--accent); }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: none;
+    }
+
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    nav.links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    nav.links a:hover {
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+    nav.links a.is-active {
+      color: var(--ink);
+      background: var(--surface-soft);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-github {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-github:hover {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      transform: scale(1.05);
+    }
+    .theme-toggle:active { transform: scale(0.95); }
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+    .nav-toggle svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .mobile-nav {
+      display: none;
+      pointer-events: auto;
+      max-width: 820px;
+      margin: 10px auto 0;
+      padding: 10px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-nav);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-nav.is-open { display: flex; }
+    .mobile-nav a {
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .mobile-nav a:hover { background: var(--surface-soft); }
 
     /* ---------- HERO ---------- */
-    .hero{
-      padding:80px 0 96px;
-      background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size:40px 40px;
-    }
-    .hero h1{
-      font-size:clamp(32px, 5.4vw, 58px);
-      line-height:1.1;
-      max-width:30ch;
-      letter-spacing:-.02em;
-    }
-    .hero p.lede{
-      max-width:52ch; color:var(--muted); font-size:18px; margin:24px 0 0;
-    }
-    .hero-cta{display:flex; gap:16px; margin-top:32px; flex-wrap:wrap;}
-    .btn{
-      font-size:16px;
-      padding:8px 16px; min-height:48px; border-radius:4px;
-      display:inline-flex; align-items:center; gap:8px;
-      border:1px solid var(--grid-line);
-    }
-    .btn-primary{background:var(--amber); color:var(--ink-900); border-color:var(--amber); font-weight:600;}
-    .btn-primary:hover{background:var(--paper); border-color:var(--paper); text-decoration:none;}
-    .btn-ghost{color:var(--paper);}
-    .btn-ghost:hover{border-color:var(--amber); color:var(--amber); text-decoration:none;}
-
-    /* ---------- RELATED TECH STRIP ---------- */
-    .tech-strip-caption{font-size:14px; color:var(--muted); margin:0 0 24px; text-align:center;}
-    .tech-item{display:inline-flex; align-items:center; gap:8px; white-space:nowrap; font:12px var(--font-mono); color:var(--muted);}
-    .tech-logo{width:22px; height:22px; object-fit:contain; flex:none; filter:brightness(0) invert(.88);}
-    .tech-item > svg.tech-logo{fill:currentColor;}
-    .companion-strip{margin-top:32px; padding:24px 16px; border-block:1px solid var(--grid-line); background:var(--ink-800); overflow:hidden;}
-    .companion-track{display:flex; width:max-content; animation:tech-scroll 60s linear infinite;}
-    .companion-strip:hover .companion-track,.companion-strip:focus-within .companion-track{animation-play-state:paused;}
-    .companion-group{display:flex; align-items:center; gap:48px; padding-right:48px;}
-    @keyframes tech-scroll{to{transform:translateX(-50%);}}
-    @media(prefers-reduced-motion:reduce){
-      .companion-track{animation:none; width:auto;}
-      .companion-group{flex-wrap:wrap; gap:24px; padding:0;}
-      .companion-group[aria-hidden="true"]{display:none;}
+    .hero {
+      padding: 68px 0 56px;
     }
 
-    /* ---------- SECTION SHELL ---------- */
-    section{padding:64px 0;}
-    section + section{border-top:1px solid var(--grid-line);}
-    .section-head{margin-bottom:32px; max-width:60ch;}
-    .section-head h2{font-size:clamp(28px,3.2vw,36px);}
-    .section-head p{color:var(--muted); margin-top:12px;}
-
-    /* ---------- JOURNEY ---------- */
-    .timeline{position:relative; padding-left:30px; border-left:1px solid var(--grid-line);}
-    .tl-item{position:relative; padding-bottom:32px;}
-    .tl-item:last-child{padding-bottom:0;}
-    .tl-item::before{
-      content:""; position:absolute; left:-35px; top:4px;
-      width:9px; height:9px; border-radius:50%;
-      background:var(--ink-900); border:2px solid var(--amber);
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px -4px rgba(24, 27, 36, 0.08);
+      font: 500 12px var(--font-mono);
+      color: var(--muted);
+      margin-bottom: 24px;
     }
-    .tl-item .tag{
-      font:12px var(--font-mono); color:var(--amber);
-    }
-    .tl-item h3{font-size:24px; margin-top:8px; color:var(--paper);}
-    .tl-item p{color:var(--muted); margin:8px 0 0; max-width:64ch; font-size:16px;}
-    @media(min-width:900px){
-      .hero{padding:112px 0 96px;}
-      section{padding:80px 0;}
+    .location-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    /* ---------- SKILLS / inspector ---------- */
-    .inspector{
-      border:1px solid var(--grid-line); border-radius:2px; overflow:hidden;
-    }
-    .stack-heading{font-size:18px; margin:32px 0 14px; color:var(--paper);}
-    .stack-heading:first-of-type{margin-top:0;}
-    .attr-row{
-      display:grid; grid-template-columns:220px 1fr;
-      border-bottom:1px solid var(--grid-line);
-      font:14px var(--font-mono);
-    }
-    .attr-row:last-child{border-bottom:none;}
-    .attr-key{
-      padding:16px; color:var(--teal); background:var(--ink-800);
-      display:flex; align-items:center;
-    }
-    .attr-val{padding:16px; color:var(--paper); display:flex; align-items:center; min-width:0; overflow-wrap:anywhere;}
-    .attr-val .value{color:var(--amber);}
-    @media (max-width:640px){
-      .attr-row{grid-template-columns:1fr;}
-      .attr-key{padding-bottom:0;}
+    .hero h1 {
+      font-size: clamp(36px, 5.8vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+      max-width: 19ch;
     }
 
-    /* ---------- PROJECTS ---------- */
-    .app-showcase{padding:24px; border:1px solid var(--grid-line); background:var(--ink-800); border-radius:4px;}
-    .app-showcase + .app-showcase{margin-top:32px;}
-    .app-intro h3{font-size:24px;}
-    .app-intro p{max-width:60ch; color:var(--muted); margin:8px 0 24px;}
-    .gallery-shell{position:relative; max-width:100%; margin-inline:auto;}
-    .gallery-arrow{position:absolute; top:50%; z-index:1; transform:translateY(-50%); width:48px; height:48px; display:grid; place-items:center; padding:0; border:1px solid var(--muted); border-radius:50%; background:var(--ink-900); color:var(--paper); font-size:32px; line-height:1;}
-    .gallery-arrow[data-direction="-1"]{left:-24px;}
-    .gallery-arrow[data-direction="1"]{right:-24px;}
-    .gallery-arrow svg,.viewer-close svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
-    .gallery-arrow:hover{border-color:var(--amber); color:var(--amber);}
-    .gallery-arrow[hidden]{display:none;}
-    .app-gallery{display:flex; align-items:flex-start; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;}
-    .app-gallery::-webkit-scrollbar{display:none;}
-    .app-gallery a{flex:none; width:auto; min-width:0; scroll-snap-align:start;}
-    .app-gallery a:focus-visible{outline-offset:-4px;}
-    .app-gallery img{display:block; width:auto; height:clamp(320px,60vw,400px); border-radius:8px;}
-    .personal-note{max-width:64ch; color:var(--muted); border-left:2px solid var(--teal); padding-left:16px; margin:24px 0;}
-    .image-viewer{width:min(1200px,calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); padding:64px 16px 16px; border:1px solid var(--grid-line); border-radius:8px; background:var(--ink-900); color:var(--paper);}
-    .image-viewer::backdrop{background:rgba(0,0,0,.85);}
-    .image-viewer img{display:block; width:100%; height:calc(100dvh - 128px); object-fit:contain;}
-    .viewer-close{position:absolute; right:8px; top:8px; display:grid; place-items:center; width:48px; height:48px; padding:0; border:1px solid var(--muted); border-radius:50%; background:var(--ink-900); color:var(--paper);}
-    .viewer-close:hover{color:var(--amber); border-color:var(--amber);}
-    html:has(.image-viewer[open]){overflow:hidden;}
-    .pending-projects{display:grid; gap:24px; margin-top:32px;}
-    .project-card{padding:24px; background:var(--ink-800); border:1px solid var(--grid-line); border-radius:4px;}
-    .project-card h3{font-size:24px;}
-    .project-card p{color:var(--muted);}
-    .app-intro .status,.project-card .status{display:inline-block; font-size:13px; color:var(--amber); margin:8px 0; padding:4px 8px; border:1px solid var(--grid-line); border-radius:4px;}
-    .tags{display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:16px 0; list-style:none;}
-    .tags li{font:12px var(--font-mono); color:var(--muted); padding:4px 8px; border:1px solid var(--grid-line); border-radius:999px;}
-    @media(max-width:480px){.app-showcase{padding:16px;}}
+    .hero p.lede {
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 19px);
+      line-height: 1.6;
+      margin: 22px 0 0;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px -4px rgba(24, 27, 36, 0.08);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quick-apps {
+      margin-top: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quick-apps-label {
+      font: 500 12px var(--font-mono);
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .quick-app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px -4px rgba(24, 27, 36, 0.08);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quick-app-pill:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .quick-app-pill img {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section.block {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 62ch;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+    }
+    .section-head p {
+      color: var(--muted);
+      margin: 10px 0 0;
+      font-size: 16px;
+    }
+
+    /* ---------- STORY / TIMELINE ---------- */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--border-strong);
+    }
+
+    .tl-card {
+      position: relative;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease;
+    }
+    .tl-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .tl-card::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 28px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+    }
+    .tl-card.tl-current::before {
+      background: var(--accent);
+    }
+
+    .tl-date {
+      font: 500 12px var(--font-mono);
+      color: var(--accent);
+      margin: 0;
+    }
+    .tl-card h3 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .tl-role {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .tl-desc {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 68ch;
+    }
+
+    /* ---------- SKILLS BENTO ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    .skill-bento {
+      padding: 28px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .skill-bento h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .skill-group-label {
+      font: 500 12px var(--font-mono);
+      color: var(--teal);
+      margin: 0 0 10px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .pill-list li {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ---------- RETAINED TOOLS / PLATFORM MARQUEE ---------- */
+    .companion-strip {
+      margin-top: 20px;
+      padding: 24px 0 26px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .tech-strip-caption {
+      font: 500 13px var(--font-mono);
+      color: var(--muted);
+      margin: 0 0 20px;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .marquee-viewport {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .companion-track {
+      display: flex;
+      width: max-content;
+      animation: tech-scroll 68s linear infinite;
+    }
+    .companion-strip:hover .companion-track,
+    .companion-strip:focus-within .companion-track {
+      animation-play-state: paused;
+    }
+    .companion-group {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding-right: 44px;
+    }
+    .tech-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      font: 500 13px var(--font-mono);
+      color: var(--muted);
+    }
+    .tech-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex: none;
+      filter: var(--logo-filter);
+    }
+    .tech-item > svg.tech-logo {
+      fill: currentColor;
+      filter: none;
+      color: var(--ink);
+      opacity: 0.78;
+    }
+    @keyframes tech-scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---------- WORK / FLAGSHIP SHOWCASES ---------- */
+    .flagship-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .app-showcase {
+      min-width: 0;
+      padding: 32px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .app-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .app-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex: none;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px -6px rgba(24, 27, 36, 0.22);
+    }
+    .app-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-title-row h3 {
+      font-size: clamp(22px, 2.6vw, 27px);
+      font-weight: 800;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font: 500 12px var(--font-mono);
+      color: var(--teal);
+      background: var(--teal-soft);
+      white-space: nowrap;
+    }
+    .status-pill--warm {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .app-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 8px 0 0;
+      max-width: 58ch;
+    }
+
+    .app-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, color 0.2s ease;
+    }
+    .app-link-pill:hover {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .app-private-note {
+      font: 500 12px var(--font-mono);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* ---------- NIAGARA-STYLE FEATURE CAROUSEL ---------- */
+    .carousel-shell {
+      position: relative;
+      min-width: 0;
+    }
+
+    .feature-carousel {
+      display: flex;
+      min-width: 0;
+      max-width: 100%;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 4px 2px 10px;
+    }
+    .feature-carousel::-webkit-scrollbar { display: none; }
+
+    .feature-card {
+      flex: 0 0 308px;
+      min-height: 520px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      padding: 20px 18px 22px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #171A22;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 14, 20, 0.80) 0%,
+        rgba(12, 14, 20, 0.44) 32%,
+        rgba(12, 14, 20, 0.18) 64%,
+        rgba(12, 14, 20, 0.56) 100%
+      );
+    }
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: transform 0.55s var(--ease-spring);
+    }
+    .feature-card:hover .card-bg {
+      transform: scale(1.045);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 22px 42px -18px rgba(12, 14, 20, 0.48);
+    }
+
+    .feature-card-copy {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 14px;
+      min-height: 58px;
+      padding-right: 2px;
+    }
+    .feature-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feature-card-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+    .feature-card-sub {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 4px;
+      line-height: 1.38;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
+    }
+    .motion-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font: 500 10.5px var(--font-mono);
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+    .motion-pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .phone-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0 0;
+    }
+
+    .phone-frame {
+      display: block;
+      width: 192px;
+      aspect-ratio: 9 / 20.1;
+      padding: 6px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #272B36, #12141A);
+      overflow: hidden;
+      box-shadow: 0 24px 44px -14px rgba(0, 0, 0, 0.65), 0 6px 14px -4px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      transition: transform 0.35s var(--ease-spring);
+      flex: none;
+    }
+    .feature-card:hover .phone-frame {
+      transform: translateY(-3px);
+    }
+    .phone-screen {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      clip-path: inset(0 round 22px);
+      background: #0F1116;
+    }
+    .phone-screen img,
+    .phone-screen video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---------- STAGING TEASER STRIP (POCKETDEX) ---------- */
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .feature-card--wide {
+      flex: 0 0 500px;
+    }
+    .phone-frame--landscape {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 20 / 9;
+      border-radius: 22px;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .phone-frame--landscape .phone-screen {
+      border-radius: 16px;
+      clip-path: inset(0 round 16px);
+    }
+    .phone-frame--landscape .phone-screen img {
+      object-fit: contain;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-nav);
+      transition: transform 0.2s var(--ease-spring), color 0.2s ease, border-color 0.2s ease;
+    }
+    .carousel-arrow:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-arrow[data-direction="-1"] { left: -14px; }
+    .carousel-arrow[data-direction="1"] { right: -14px; }
+    .carousel-arrow[hidden] { display: none; }
+    .carousel-arrow svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--border-strong);
+      transition: width 0.22s var(--ease-spring), background-color 0.2s ease;
+    }
+    .carousel-dot.is-active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    .app-meta {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+    }
+    .personal-note {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 3px solid var(--teal);
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 72ch;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .tags li {
+      font: 500 12px var(--font-mono);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    /* ---------- MORE ENGINEERING WORK ---------- */
+    .more-work-heading {
+      margin: 44px 0 18px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .secondary-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 26px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease;
+    }
+    .secondary-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .secondary-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .secondary-app-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .secondary-app-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex: none;
+    }
+    .secondary-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .secondary-card p.secondary-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .secondary-card .tags {
+      margin-top: auto;
+    }
+    .secondary-card-link {
+      font-size: 14px;
+      font-weight: 600;
+      align-self: flex-start;
+    }
 
     /* ---------- CONTACT ---------- */
-    .contact-grid{display:flex; gap:40px; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;}
-    #contact{background:var(--ink-800);}
-    .contact-grid h2{font-size:40px;}
-    .contact-links{display:flex; gap:16px 24px; flex-wrap:wrap; font-size:16px; overflow-wrap:anywhere;}
-    .contact-links a{padding:8px 0;}
+    .contact-card {
+      padding: 40px 36px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .contact-card h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+    }
+    .contact-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 44ch;
+      font-size: 15.5px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .copy-feedback {
+      font: 500 12px var(--font-mono);
+      color: var(--teal);
+    }
 
-    footer{padding:40px 0; border-top:1px solid var(--grid-line);}
-    footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
-      font-size:14px; color:var(--muted);}
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-    @media (max-width:800px){
-      nav.links{display:none;}
-      .nav-toggle{display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px; border:1px solid var(--grid-line); border-radius:4px; background:transparent; color:var(--paper);}
-      .mobile-nav{display:none; padding:8px 24px 16px; gap:8px; flex-wrap:wrap;}
-      .mobile-nav.is-open{display:flex;}
-      .mobile-nav a{color:var(--paper); padding:8px; min-height:48px;}
+    /* ---------- LIGHTBOX ---------- */
+    dialog.image-viewer {
+      width: min(1040px, calc(100% - 28px));
+      max-width: none;
+      max-height: calc(100dvh - 28px);
+      padding: 20px;
+      border-radius: 28px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.55);
+    }
+    dialog.image-viewer::backdrop {
+      background: rgba(12, 14, 19, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .viewer-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .viewer-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .viewer-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .viewer-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .viewer-close svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .viewer-image-wrap {
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    dialog.image-viewer img,
+    dialog.image-viewer video {
+      max-height: calc(100dvh - 165px);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    dialog.image-viewer [hidden] { display: none; }
+    html:has(dialog.image-viewer[open]) { overflow: hidden; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .secondary-grid { grid-template-columns: 1fr; }
+      .teaser-grid { grid-template-columns: 1fr; }
+      .carousel-arrow[data-direction="-1"] { left: 6px; }
+      .carousel-arrow[data-direction="1"] { right: 6px; }
+    }
+
+    @media (min-width: 721px) {
+      .mobile-nav.is-open { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .brand { font-size: 13.5px; }
+    }
+
+    @media (max-width: 720px) {
+      nav.links, .nav-github { display: none; }
+      .nav-toggle { display: inline-flex; }
+      header.site-nav { padding: 8px 10px 8px 18px; }
+      .hero { padding: 48px 0 40px; }
+      .app-showcase { padding: 22px 18px; border-radius: 24px; }
+      .feature-card { flex: 0 0 272px; min-height: 490px; }
+      .feature-card--wide { flex: 0 0 min(420px, calc(100vw - 76px)); }
+      .contact-card { padding: 28px 22px; }
+      .carousel-arrow { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .marquee-viewport {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .companion-track {
+        animation: none;
+        width: auto;
+        justify-content: center;
+      }
+      .companion-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px 28px;
+        padding: 0 20px;
+      }
+      .companion-group[aria-hidden="true"] { display: none; }
     }
   </style>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-nav">
-  <div class="nav-inner">
-    <div class="brand"><b>Clark Gabriel E. Samson</b><small>android engineer · tokyo, japan</small></div>
+<div class="nav-shell">
+  <header class="site-nav">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Clark Gabriel E. Samson</a>
     <nav class="links" aria-label="Main navigation">
-      <a href="#journey">story</a>
-      <a href="#skills">skills</a>
-      <a href="#work">work</a>
-      <a href="#contact">contact</a>
-      <a href="https://github.com/klarkengkoy" target="_blank" rel="noopener">github ↗</a>
+      <a href="#journey">Story</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">menu</button>
-  </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+      <a class="nav-github" href="https://github.com/klarkengkoy" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="#journey">story</a><a href="#skills">skills</a><a href="#work">work</a><a href="#contact">contact</a><a href="https://github.com/klarkengkoy" target="_blank" rel="noopener">github ↗</a>
+    <a href="#journey">Story</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/klarkengkoy" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
-</header>
+</div>
 
 <main id="main">
-<section class="hero" aria-label="Introduction">
-  <div class="wrap hero-content">
-    <p class="eyebrow">android engineer · tokyo, japan</p>
-    <h1>Built Android apps.<br>Supported Android Enterprise.<br>Now back to building.</h1>
-    <p class="lede">Currently working on personal Android projects using modern tools and practices while studying Japanese.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#work">See the work</a>
-      <a class="btn btn-ghost" href="https://github.com/klarkengkoy/klarkengkoy/raw/refs/heads/main/Samson%20CV%202026.pdf" target="_blank" rel="noopener">CV / Résumé</a>
-    </div>
-
-  </div>
-</section>
-
-<section id="journey">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>How I got here</h2>
-      <p>From application development to Android Enterprise technical support.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="tl-item">
-        <p class="tag">March 2019 – March 2021</p>
-        <h3>Software Ventures International</h3>
-        <p><strong>Software Developer · Android development focus</strong></p>
-        <p>Built Android apps for HR and workforce management, including applications from scratch. Took over existing apps, improved their architecture, and migrated legacy Java code to Kotlin.</p>
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <p class="location-pill"><span class="location-dot" aria-hidden="true"></span>Android Engineer · Tokyo, Japan</p>
+      <h1>Built Android apps.<br>Supported Android Enterprise.<br>Now back to building.</h1>
+      <p class="lede">Currently working on personal Android projects using modern tools and practices while studying Japanese.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="https://github.com/klarkengkoy/klarkengkoy/raw/refs/heads/main/Samson%20CV%202026.pdf" target="_blank" rel="noopener">CV / Résumé ↗</a>
       </div>
-      <div class="tl-item">
-        <p class="tag">July 2021 – March 2023</p>
-        <h3>Accenture / Google</h3>
-        <p><strong>Accenture:</strong> Advanced App Engineering Analyst<br><strong>Google:</strong> Android Enterprise Technical Support Analyst</p>
-        <p>Employed by Accenture and assigned to Google’s Android Enterprise technical support. Supported engineers at EMM and MDM providers using Android Management API, Google Play EMM API, and Zero-Touch API.</p>
-      </div>
-      <div class="tl-item">
-        <p class="tag">April 2023 – September 2025</p>
-        <h3>Accenture / Google</h3>
-        <p><strong>Accenture:</strong> Custom App Engineering Analyst<br><strong>Google:</strong> Android Enterprise Technical Support Expert</p>
-        <p>Continued the Android Enterprise assignment through Accenture. Reproduced reported issues in comparable environments, reviewed device bug reports, and escalated suspected API defects to Google engineering teams.</p>
-      </div>
-      <div class="tl-item">
-        <p class="tag">oct 2025 – present · tokyo, japan</p>
-        <h3>Personal projects and language study</h3>
-        <p>Moved to Tokyo to be with my wife. I’m studying Japanese and making personal Android apps with modern tools and practices. I build them for my own use and may share them as examples of my work.</p>
+      <div class="quick-apps" aria-label="Jump to featured apps">
+        <span class="quick-apps-label">Featured:</span>
+        <a class="quick-app-pill" href="#kanako-title"><img src="assets/showcase/kanako/icon.png" width="24" height="24" alt="">Kanako</a>
+        <a class="quick-app-pill" href="#neoglide-title"><img src="assets/showcase/neoglide/icon.png" width="24" height="24" alt="">NeoGlide Launcher</a>
+        <a class="quick-app-pill" href="#pocketdex-title"><img src="assets/showcase/pocketdex/icon.png" width="24" height="24" alt="">PocketDex</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Skills</h2>
-    </div>
+  <!-- STORY -->
+  <section class="block" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="journey-title">How I got here</h2>
+        <p>From Android app development to Android Enterprise technical support, and back to building.</p>
+      </div>
 
-    <h3 class="stack-heading">Modern Android development stack</h3>
-    <div class="inspector">
-      <div class="attr-row">
-        <div class="attr-key">language</div>
-        <div class="attr-val"><span class="value">kotlin</span></div>
-      </div>
-      <div class="attr-row">
-        <div class="attr-key">ui</div>
-        <div class="attr-val"><span class="value">jetpack compose · navigation compose · material 3</span></div>
-      </div>
-      <div class="attr-row">
-        <div class="attr-key">architecture</div>
-        <div class="attr-val"><span class="value">mvvm · clean architecture · modular architecture · hilt</span></div>
-      </div>
-      <div class="attr-row">
-        <div class="attr-key">data &amp; networking</div>
-        <div class="attr-val"><span class="value">coroutines · flow / stateflow · room · datastore · retrofit</span></div>
-      </div>
-      <div class="attr-row">
-        <div class="attr-key">backend</div>
-        <div class="attr-val"><span class="value">firebase authentication · firestore · crashlytics · rest apis</span></div>
-      </div>
-      <div class="attr-row">
-        <div class="attr-key">tools &amp; platform</div>
-        <div class="attr-val"><span class="value">android sdk · android studio · gradle · google cloud</span></div>
-      </div>
-    </div>
+      <div class="timeline">
+        <article class="tl-card">
+          <p class="tl-date">March 2019 – March 2021</p>
+          <h3>Software Ventures International</h3>
+          <p class="tl-role"><strong>Software Developer</strong> · Android development focus</p>
+          <p class="tl-desc">Built Android apps for HR and workforce management, including applications from scratch. Took over existing apps, improved their architecture, and migrated legacy Java code to Kotlin.</p>
+        </article>
 
-    <h3 class="stack-heading">Android Enterprise</h3>
-    <div class="inspector">
-      <div class="attr-row">
-        <div class="attr-key">management APIs</div>
-        <div class="attr-val"><span class="value">android management api · google play emm api · zero-touch api · devicepolicy manager</span></div>
-      </div>
-      <div class="attr-row">
-        <div class="attr-key">app distribution</div>
-        <div class="attr-val"><span class="value">managed google play</span></div>
+        <article class="tl-card">
+          <p class="tl-date">July 2021 – March 2023</p>
+          <h3>Accenture / Google</h3>
+          <p class="tl-role"><strong>Accenture:</strong> Advanced App Engineering Analyst<br><strong>Google:</strong> Android Enterprise Technical Support Analyst</p>
+          <p class="tl-desc">Employed by Accenture and assigned to Google’s Android Enterprise technical support. Supported engineers at EMM and MDM providers using Android Management API, Google Play EMM API, and Zero-Touch API.</p>
+        </article>
+
+        <article class="tl-card">
+          <p class="tl-date">April 2023 – September 2025</p>
+          <h3>Accenture / Google</h3>
+          <p class="tl-role"><strong>Accenture:</strong> Custom App Engineering Analyst<br><strong>Google:</strong> Android Enterprise Technical Support Expert</p>
+          <p class="tl-desc">Continued the Android Enterprise assignment through Accenture. Reproduced reported issues in comparable environments, reviewed device bug reports, and escalated suspected API defects to Google engineering teams.</p>
+        </article>
+
+        <article class="tl-card tl-current">
+          <p class="tl-date">October 2025 – Present · Tokyo, Japan</p>
+          <h3>Personal projects and language study</h3>
+          <p class="tl-desc">Moved to Tokyo to be with my wife. I’m studying Japanese and making personal Android apps with modern tools and practices. I build them for my own use and share them as examples of my work.</p>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div class="companion-strip" role="group" aria-label="Other tools I’ve worked with. Focus or hover to pause animation." tabindex="0">
-      <p class="tech-strip-caption">Other tools I’ve worked with</p>
-      <div class="companion-track" id="tools-track">
-        <div class="companion-group">
-          <span class="tech-item"><img class="tech-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/OpenAI_logo_2025_(symbol).svg" width="22" height="22" loading="lazy" alt="">OpenAI</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" width="22" height="22" loading="lazy" alt="">Anthropic</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" loading="lazy" alt="">Google Gemini</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" loading="lazy" alt="">Gemini Notebook</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/githubcopilot" width="22" height="22" loading="lazy" alt="">GitHub Copilot</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/github" width="22" height="22" loading="lazy" alt="">GitHub</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/gitlab" width="22" height="22" loading="lazy" alt="">GitLab</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="22" height="22" loading="lazy" alt="">Visual Studio Code</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/angular" width="22" height="22" loading="lazy" alt="">Angular</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/postman" width="22" height="22" loading="lazy" alt="">Postman</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" loading="lazy" alt="">Google Stitch</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" loading="lazy" alt="">Google Flow</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" loading="lazy" alt="">Google Workspace</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/opencode" width="22" height="22" loading="lazy" alt="">OpenCode</span>
-          <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 6 10-1M6 8l5 8m7-9-5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Graphify</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/obsidian" width="22" height="22" loading="lazy" alt="">Obsidian</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/n8n" width="22" height="22" loading="lazy" alt="">n8n</span>
+  <!-- SKILLS + TOOLS MARQUEE -->
+  <section class="block" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-bento">
+          <h3>Modern Android development stack</h3>
+          <div class="skill-group">
+            <p class="skill-group-label">language</p>
+            <ul class="pill-list"><li>Kotlin</li></ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">ui</p>
+            <ul class="pill-list"><li>Jetpack Compose</li><li>Navigation 3</li><li>Material 3</li><li>WindowManager Overlays</li></ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">architecture</p>
+            <ul class="pill-list"><li>MVVM</li><li>Clean Architecture</li><li>Modular Architecture</li><li>Hilt</li></ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">data &amp; networking</p>
+            <ul class="pill-list"><li>Coroutines</li><li>Flow / StateFlow</li><li>Room</li><li>DataStore</li><li>Retrofit</li><li>WorkManager</li></ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">backend &amp; platform</p>
+            <ul class="pill-list"><li>Firebase Auth</li><li>Firestore</li><li>Crashlytics</li><li>Google Play</li><li>Google Play Console</li><li>Play Billing</li><li>Google Cloud</li><li>ML Kit OCR</li><li>REST APIs</li><li>Android Studio</li><li>Gradle</li></ul>
+          </div>
         </div>
-        <div class="companion-group" aria-hidden="true">
-          <span class="tech-item"><img class="tech-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/OpenAI_logo_2025_(symbol).svg" width="22" height="22" loading="lazy" alt="">OpenAI</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" width="22" height="22" loading="lazy" alt="">Anthropic</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" loading="lazy" alt="">Google Gemini</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" loading="lazy" alt="">Gemini Notebook</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/githubcopilot" width="22" height="22" loading="lazy" alt="">GitHub Copilot</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/github" width="22" height="22" loading="lazy" alt="">GitHub</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/gitlab" width="22" height="22" loading="lazy" alt="">GitLab</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="22" height="22" loading="lazy" alt="">Visual Studio Code</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/angular" width="22" height="22" loading="lazy" alt="">Angular</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/postman" width="22" height="22" loading="lazy" alt="">Postman</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" loading="lazy" alt="">Google Stitch</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" loading="lazy" alt="">Google Flow</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" loading="lazy" alt="">Google Workspace</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/opencode" width="22" height="22" loading="lazy" alt="">OpenCode</span>
-          <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 6 10-1M6 8l5 8m7-9-5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Graphify</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/obsidian" width="22" height="22" loading="lazy" alt="">Obsidian</span>
-          <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/n8n" width="22" height="22" loading="lazy" alt="">n8n</span>
+
+        <div class="skill-bento">
+          <h3>Android Enterprise</h3>
+          <div class="skill-group">
+            <p class="skill-group-label">management apis</p>
+            <ul class="pill-list"><li>Android Management API</li><li>Google Play EMM API</li><li>Zero-Touch API</li><li>DevicePolicyManager</li></ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">app distribution</p>
+            <ul class="pill-list"><li>Managed Google Play</li></ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">troubleshooting &amp; partner support</p>
+            <ul class="pill-list"><li>Device Bug Reports</li><li>Issue Reproduction</li><li>API Defect Escalation</li><li>Work Profiles &amp; Provisioning</li></ul>
+          </div>
         </div>
       </div>
+
+      <div class="companion-strip" role="group" aria-label="Other tools I’ve worked with. Focus or hover to pause animation." tabindex="0">
+        <p class="tech-strip-caption">Other tools I’ve worked with</p>
+        <div class="marquee-viewport">
+          <div class="companion-track" id="tools-track">
+            <div class="companion-group">
+              <span class="tech-item"><img class="tech-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/OpenAI_logo_2025_(symbol).svg" width="22" height="22" alt="">OpenAI</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" width="22" height="22" alt="">Anthropic</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google Gemini</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Gemini Notebook</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/githubcopilot" width="22" height="22" alt="">GitHub Copilot</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/github" width="22" height="22" alt="">GitHub</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/gitlab" width="22" height="22" alt="">GitLab</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="22" height="22" alt="">Visual Studio Code</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/angular" width="22" height="22" alt="">Angular</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/postman" width="22" height="22" alt="">Postman</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Stitch</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Flow</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Workspace</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/opencode" width="22" height="22" alt="">OpenCode</span>
+              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 6 10-1M6 8l5 8m7-9-5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Graphify</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/obsidian" width="22" height="22" alt="">Obsidian</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/n8n" width="22" height="22" alt="">n8n</span>
+              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 20h3.2l1.7-3.8h6.2l1.7 3.8H20L12 3Zm-1.8 10.4L12 9.1l1.8 4.3h-3.6Z"/></svg>Antigravity</span>
+              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.2 5l-2.4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codex</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google AI Studio</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play Console</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlecloud" width="22" height="22" alt="">Google Cloud</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/cloudflare" width="22" height="22" alt="">Cloudflare</span>
+            </div>
+            <div class="companion-group" aria-hidden="true">
+              <span class="tech-item"><img class="tech-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/OpenAI_logo_2025_(symbol).svg" width="22" height="22" alt="">OpenAI</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" width="22" height="22" alt="">Anthropic</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google Gemini</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Gemini Notebook</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/githubcopilot" width="22" height="22" alt="">GitHub Copilot</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/github" width="22" height="22" alt="">GitHub</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/gitlab" width="22" height="22" alt="">GitLab</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="22" height="22" alt="">Visual Studio Code</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/angular" width="22" height="22" alt="">Angular</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/postman" width="22" height="22" alt="">Postman</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Stitch</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Flow</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Workspace</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/opencode" width="22" height="22" alt="">OpenCode</span>
+              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 6 10-1M6 8l5 8m7-9-5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Graphify</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/obsidian" width="22" height="22" alt="">Obsidian</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/n8n" width="22" height="22" alt="">n8n</span>
+              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 20h3.2l1.7-3.8h6.2l1.7 3.8H20L12 3Zm-1.8 10.4L12 9.1l1.8 4.3h-3.6Z"/></svg>Antigravity</span>
+              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.2 5l-2.4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codex</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google AI Studio</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play Console</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlecloud" width="22" height="22" alt="">Google Cloud</span>
+              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/cloudflare" width="22" height="22" alt="">Cloudflare</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="work-title">Things I've built</h2>
-      <p>These are recent personal projects. Applications I developed for previous employers aren’t shown here because they’re proprietary.</p>
+  <!-- WORK -->
+  <section class="block" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Things I've built</h2>
+        <p>Recent personal Android projects built for daily use. Applications I developed for previous employers are proprietary and not shown here.</p>
+      </div>
+
+      <div class="flagship-list">
+        <!-- KANAKO -->
+        <article class="app-showcase" aria-labelledby="kanako-title">
+          <div class="app-head">
+            <div class="app-identity">
+              <img class="app-icon" src="assets/showcase/kanako/icon.png" width="58" height="58" alt="Kanako app icon">
+              <div>
+                <div class="app-title-row">
+                  <h3 id="kanako-title">Kanako</h3>
+                  <span class="status-pill status-pill--warm">Closed testing on Google Play</span>
+                </div>
+                <p class="app-desc">A Japanese reading assistant that overlays furigana readings on screen and through the camera using on-device OCR and Sudachi tokenization.</p>
+              </div>
+            </div>
+            <span class="app-private-note">Private repo · Closed testing</span>
+          </div>
+
+          <div class="carousel-shell">
+            <button class="carousel-arrow" type="button" data-carousel="kanako-carousel" data-direction="-1" aria-label="Previous Kanako screenshot" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="carousel-arrow" type="button" data-carousel="kanako-carousel" data-direction="1" aria-label="Next Kanako screenshot" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <div class="feature-carousel" id="kanako-carousel" role="group" aria-label="Kanako feature showcase" tabindex="0">
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/kanako/01-home-v2.png" data-viewer-title="Kanako Kanji Reader · Home" data-viewer-sub="Floating reader and camera controls in one quiet place.">
+                <img class="card-bg" src="assets/showcase/kanako/bg-01-home.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Less guessing. More reading.</span>
+                  </span>
+                  <span class="feature-card-sub">Switch between floating and camera modes</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/kanako/01-home-v2.png" loading="lazy" alt="Kanako Kanji Reader home screen with language picker, settings, floating reader, and camera reader buttons.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="video" data-viewer-src="assets/showcase/kanako/02-floating-reader.mp4" data-viewer-poster="assets/showcase/kanako/02-floating-reader-poster.jpg" data-viewer-title="Kanako · Floating reader" data-viewer-sub="Tap the floating mascot over any app to see furigana readings.">
+                <img class="card-bg" src="assets/showcase/kanako/bg-02-floating.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Readings over apps</span>
+                    <span class="motion-pill"><span class="motion-pill-dot" aria-hidden="true"></span>Clip</span>
+                  </span>
+                  <span class="feature-card-sub">Tap the mascot to reveal vertical furigana</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <video src="assets/showcase/kanako/02-floating-reader.mp4" poster="assets/showcase/kanako/02-floating-reader-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="Kanako floating reader revealing furigana over manga dialogue."></video>
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="video" data-viewer-src="assets/showcase/kanako/03-in-context.mp4" data-viewer-poster="assets/showcase/kanako/03-in-context-poster.jpg" data-viewer-title="Kanako · Reading in context" data-viewer-sub="Tap unfamiliar kanji without leaving the page you are reading.">
+                <img class="card-bg" src="assets/showcase/kanako/bg-03-context.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Read in context</span>
+                    <span class="motion-pill"><span class="motion-pill-dot" aria-hidden="true"></span>Clip</span>
+                  </span>
+                  <span class="feature-card-sub">Check readings live as you scroll through manga</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <video src="assets/showcase/kanako/03-in-context.mp4" poster="assets/showcase/kanako/03-in-context-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="Kanako checking kanji readings in context while reading a comic."></video>
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="video" data-viewer-src="assets/showcase/kanako/04-camera-ocr.mp4" data-viewer-poster="assets/showcase/kanako/04-camera-ocr-poster.jpg" data-viewer-title="Kanako · Camera reader" data-viewer-sub="Read printed signs and museum plaques on the spot with on-device OCR.">
+                <img class="card-bg" src="assets/showcase/kanako/bg-04-camera.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Signs and plaques</span>
+                    <span class="motion-pill"><span class="motion-pill-dot" aria-hidden="true"></span>Clip</span>
+                  </span>
+                  <span class="feature-card-sub">On-device OCR for real-world Japanese</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <video src="assets/showcase/kanako/04-camera-ocr.mp4" poster="assets/showcase/kanako/04-camera-ocr-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="Kanako camera OCR overlaying furigana on a Japanese museum sign."></video>
+                </span></span></span>
+              </button>
+            </div>
+            <div class="carousel-dots" data-dots-for="kanako-carousel" aria-hidden="true"></div>
+          </div>
+
+          <div class="app-meta">
+            <p class="personal-note">Living in Tokyo meant constantly running into kanji I couldn’t read yet, both in manga and on street signs. I wanted a reader that runs locally on the device and gives me quick readings without breaking my flow.</p>
+            <ul class="tags" aria-label="Kanako technology stack">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Navigation 3</li><li>ML Kit OCR</li><li>Sudachi</li><li>AccessibilityService</li><li>DataStore</li><li>Play Billing</li><li>Firebase Auth</li><li>6 Languages</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- NEOGLIDE LAUNCHER -->
+        <article class="app-showcase" aria-labelledby="neoglide-title">
+          <div class="app-head">
+            <div class="app-identity">
+              <img class="app-icon" src="assets/showcase/neoglide/icon.png" width="58" height="58" alt="NeoGlide Launcher app icon">
+              <div>
+                <div class="app-title-row">
+                  <h3 id="neoglide-title">NeoGlide Launcher</h3>
+                  <span class="status-pill">Internal testing on Google Play</span>
+                </div>
+                <p class="app-desc">A custom Android home screen built around smart app categories, a flexible edge rail, freeform widgets, and fast universal search.</p>
+              </div>
+            </div>
+            <a class="app-link-pill" href="https://github.com/klarkengkoy/NeoGlide-Launcher" target="_blank" rel="noopener">Project overview on GitHub ↗</a>
+          </div>
+
+          <div class="carousel-shell">
+            <button class="carousel-arrow" type="button" data-carousel="neoglide-carousel" data-direction="-1" aria-label="Previous NeoGlide Launcher screenshot" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="carousel-arrow" type="button" data-carousel="neoglide-carousel" data-direction="1" aria-label="Next NeoGlide Launcher screenshot" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <div class="feature-carousel" id="neoglide-carousel" role="group" aria-label="NeoGlide Launcher feature showcase" tabindex="0">
+              <button class="feature-card" type="button" data-viewer-type="video" data-viewer-src="assets/showcase/neoglide/01-edge-rail.mp4" data-viewer-poster="assets/showcase/neoglide/01-edge-rail-poster.jpg" data-viewer-title="NeoGlide · Wave Edge Slider" data-viewer-sub="Scrub effortlessly through your app drawer with one thumb.">
+                <img class="card-bg" src="assets/showcase/neoglide/bg-01-rail.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Glide through apps</span>
+                    <span class="motion-pill"><span class="motion-pill-dot" aria-hidden="true"></span>Clip</span>
+                  </span>
+                  <span class="feature-card-sub">Wave edge alphabet slider built for one hand</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <video src="assets/showcase/neoglide/01-edge-rail.mp4" poster="assets/showcase/neoglide/01-edge-rail-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="NeoGlide Launcher WaveEdgeSlider smoothly scrubbing through the app list."></video>
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/neoglide/02-home-favorites.png" data-viewer-title="NeoGlide · Favorites Home" data-viewer-sub="A calm, clutter-free home screen that always resets to your favorites.">
+                <img class="card-bg" src="assets/showcase/neoglide/bg-02-favorites.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Calm favorites</span>
+                  </span>
+                  <span class="feature-card-sub">Keep only your daily essentials upfront</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/neoglide/02-home-favorites.png" loading="lazy" alt="NeoGlide Launcher v1.1.0 calm favorites home screen.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/neoglide/03-news-feed.png" data-viewer-title="NeoGlide · RSS News Feed" data-viewer-sub="Swipe right for a clean Pixel Discover-style RSS reader.">
+                <img class="card-bg" src="assets/showcase/neoglide/bg-03-news.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Your morning feed</span>
+                  </span>
+                  <span class="feature-card-sub">Swipe right for curated RSS headlines</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/neoglide/03-news-feed.png" loading="lazy" alt="NeoGlide Launcher Pixel Discover-style RSS news feed.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/neoglide/04-widget-page.png" data-viewer-title="NeoGlide · Freeform Widgets" data-viewer-sub="Swipe left for auto-expanding widget canvases.">
+                <img class="card-bg" src="assets/showcase/neoglide/bg-04-widgets.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Freeform widgets</span>
+                  </span>
+                  <span class="feature-card-sub">Swipe left for expandable widget space</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/neoglide/04-widget-page.png" loading="lazy" alt="NeoGlide Launcher freeform widget canvas page.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/neoglide/05-universal-search.png" data-viewer-title="NeoGlide · Universal Search" data-viewer-sub="Swipe up to search apps, categories, and quick calculations.">
+                <img class="card-bg" src="assets/showcase/neoglide/bg-05-search.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Universal search</span>
+                  </span>
+                  <span class="feature-card-sub">Swipe up to find apps and quick answers</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/neoglide/05-universal-search.png" loading="lazy" alt="NeoGlide Launcher universal search overlay.">
+                </span></span></span>
+              </button>
+            </div>
+            <div class="carousel-dots" data-dots-for="neoglide-carousel" aria-hidden="true"></div>
+          </div>
+
+          <div class="app-meta">
+            <p class="personal-note">I built this because the default Pixel launcher didn’t offer the customization I wanted. I wanted a fast home screen organized the way I actually use my phone.</p>
+            <ul class="tags" aria-label="NeoGlide Launcher technology stack">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Navigation 3</li><li>Hilt</li><li>Room</li><li>DataStore</li><li>AppWidgetHost</li><li>Play Billing</li><li>Baseline Profiles</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- POCKETDEX -->
+        <article class="app-showcase" aria-labelledby="pocketdex-title">
+          <div class="app-head">
+            <div class="app-identity">
+              <img class="app-icon" src="assets/showcase/pocketdex/icon.png" width="58" height="58" alt="PocketDex app icon">
+              <div>
+                <div class="app-title-row">
+                  <h3 id="pocketdex-title">PocketDex</h3>
+                  <span class="status-pill">Open-source personal app</span>
+                </div>
+                <p class="app-desc">A Pokemon encyclopedia and 6-slot team builder focused on resilient offline Room caching, schema migrations, background sync, and Compose UI testing.</p>
+              </div>
+            </div>
+            <a class="app-link-pill" href="https://github.com/klarkengkoy/PocketDex" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+
+          <div class="carousel-shell">
+            <button class="carousel-arrow" type="button" data-carousel="pocketdex-carousel" data-direction="-1" aria-label="Previous PocketDex slide" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="carousel-arrow" type="button" data-carousel="pocketdex-carousel" data-direction="1" aria-label="Next PocketDex slide" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <div class="feature-carousel" id="pocketdex-carousel" role="group" aria-label="PocketDex feature showcase" tabindex="0">
+              <button class="feature-card" type="button" data-viewer-type="video" data-viewer-src="assets/showcase/pocketdex/01-pokedex-scroll.mp4" data-viewer-poster="assets/showcase/pocketdex/01-pokedex-poster.jpg" data-viewer-title="PocketDex · Browse &amp; Inspect" data-viewer-sub="Smooth cached scrolling with instant stats and type details.">
+                <img class="card-bg" src="assets/showcase/pocketdex/bg-01-pokedex.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Browse offline</span>
+                    <span class="motion-pill"><span class="motion-pill-dot" aria-hidden="true"></span>Clip</span>
+                  </span>
+                  <span class="feature-card-sub">Fast Room-cached entries and base stats</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <video src="assets/showcase/pocketdex/01-pokedex-scroll.mp4" poster="assets/showcase/pocketdex/01-pokedex-poster.jpg" autoplay loop muted playsinline preload="auto" aria-label="PocketDex scrolling through the Pokemon list and opening Nidorino stats."></video>
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/pocketdex/02-evolution-chain.png" data-viewer-title="PocketDex · Evolution Chains" data-viewer-sub="Preserves real branching evolution paths instead of flat lists.">
+                <img class="card-bg" src="assets/showcase/pocketdex/bg-02-evolution.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Evolution trees</span>
+                  </span>
+                  <span class="feature-card-sub">Inspect full branching paths and stages</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/pocketdex/02-evolution-chain.png" loading="lazy" alt="PocketDex branching evolution chain view.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/pocketdex/03-team-lab.png" data-viewer-title="PocketDex · 6-Slot Team Lab" data-viewer-sub="Build and keep your roster safely across Room migrations.">
+                <img class="card-bg" src="assets/showcase/pocketdex/bg-03-team.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">6-slot Team Lab</span>
+                  </span>
+                  <span class="feature-card-sub">Persistent rosters backed by Room v7</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/pocketdex/03-team-lab.png" loading="lazy" alt="PocketDex 6-slot Team Lab roster screen.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/pocketdex/04-explore.png" data-viewer-title="PocketDex · Explore Hub" data-viewer-sub="Types, moves, abilities, regions, and items synced in the background.">
+                <img class="card-bg" src="assets/showcase/pocketdex/bg-04-explore.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Explore hub</span>
+                  </span>
+                  <span class="feature-card-sub">Types, moves, abilities, and regions</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/pocketdex/04-explore.png" loading="lazy" alt="PocketDex Explore hub screen.">
+                </span></span></span>
+              </button>
+            </div>
+            <div class="carousel-dots" data-dots-for="pocketdex-carousel" aria-hidden="true"></div>
+          </div>
+
+          <div class="app-meta">
+            <p class="personal-note">My first app after returning to Android development. I revisited PokeAPI from when I was learning Angular so I could catch up with modern Android practices on something familiar.</p>
+            <ul class="tags" aria-label="PocketDex technology stack">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Navigation 3</li><li>Retrofit</li><li>Room Migrations</li><li>WorkManager</li><li>Hilt</li><li>UI Testing</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- MORE ENGINEERING WORK -->
+      <h3 class="more-work-heading">More engineering work</h3>
+      <div class="flagship-list">
+        <!-- FLASHCARDS (AT THE VERY BOTTOM) -->
+        <article class="app-showcase" aria-labelledby="flashcards-title">
+          <div class="app-head">
+            <div class="app-identity">
+              <img class="app-icon" src="assets/showcase/flashcards/icon.svg" width="58" height="58" alt="Flashcards app icon">
+              <div>
+                <div class="app-title-row">
+                  <h3 id="flashcards-title">Flashcards</h3>
+                  <span class="status-pill">Open-source personal app</span>
+                </div>
+                <p class="app-desc">A minimalist Japanese kanji study app with adaptive portrait and landscape layouts, custom lesson decks, and distraction-free cards.</p>
+              </div>
+            </div>
+            <a class="app-link-pill" href="https://github.com/klarkengkoy/Flashcards" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+
+          <div class="carousel-shell">
+            <button class="carousel-arrow" type="button" data-carousel="flashcards-carousel" data-direction="-1" aria-label="Previous Flashcards slide" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="carousel-arrow" type="button" data-carousel="flashcards-carousel" data-direction="1" aria-label="Next Flashcards slide" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <div class="feature-carousel" id="flashcards-carousel" role="group" aria-label="Flashcards feature showcase" tabindex="0">
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/flashcards/01-decks.png" data-viewer-title="Flashcards · Decks" data-viewer-sub="Organized lesson decks ready for commute study.">
+                <img class="card-bg" src="assets/showcase/flashcards/bg-01-decks.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Organized lesson decks</span>
+                  </span>
+                  <span class="feature-card-sub">Load textbook volumes directly for commute study</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/flashcards/01-decks.png" loading="lazy" alt="Flashcards deck list showing Basic Kanji Volume 2 lessons with card counts.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/flashcards/02-focus.png" data-viewer-title="Flashcards · Focus" data-viewer-sub="High-contrast kanji prompts without visual noise.">
+                <img class="card-bg" src="assets/showcase/flashcards/bg-02-focus.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Focus on recall</span>
+                  </span>
+                  <span class="feature-card-sub">High-contrast kanji prompts without visual noise</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/flashcards/02-focus.png" loading="lazy" alt="Flashcards front card displaying kanji prompt on a warm cream surface.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/flashcards/03-reveal.png" data-viewer-title="Flashcards · Reveal" data-viewer-sub="Check English meanings and Japanese readings on the reverse.">
+                <img class="card-bg" src="assets/showcase/flashcards/bg-03-reveal.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Instant reveal</span>
+                  </span>
+                  <span class="feature-card-sub">Check English meanings and Japanese readings</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame"><span class="phone-screen">
+                  <img src="assets/showcase/flashcards/03-reveal.png" loading="lazy" alt="Flashcards back card displaying Respect for the Aged Day and its Japanese reading on dark navy.">
+                </span></span></span>
+              </button>
+
+              <button class="feature-card feature-card--wide" type="button" data-viewer-type="image" data-viewer-src="assets/showcase/flashcards/04-adaptive-landscape.png" data-viewer-title="Flashcards · Adaptive Layout" data-viewer-sub="Two-pane deck list beside your active study card when rotated.">
+                <img class="card-bg" src="assets/showcase/flashcards/bg-04-landscape.jpg" alt="" aria-hidden="true">
+                <span class="feature-card-copy">
+                  <span class="feature-card-head">
+                    <span class="feature-card-title">Adaptive landscape layout</span>
+                  </span>
+                  <span class="feature-card-sub">Two-pane deck list beside your active study card</span>
+                </span>
+                <span class="phone-stage"><span class="phone-frame phone-frame--landscape"><span class="phone-screen">
+                  <img src="assets/showcase/flashcards/04-adaptive-landscape.png" loading="lazy" alt="Flashcards landscape two-pane layout showing lesson list beside the flipped Silver kanji card.">
+                </span></span></span>
+              </button>
+            </div>
+            <div class="carousel-dots" data-dots-for="flashcards-carousel" aria-hidden="true"></div>
+          </div>
+
+          <div class="app-meta">
+            <p class="personal-note">I felt awkward reading my big kanji textbook on the bus or train, so I made an app for studying during my commute. Building it myself also lets me load the study data directly instead of manually creating every card in another app.</p>
+            <ul class="tags" aria-label="Flashcards technology stack">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Navigation 3</li><li>Adaptive Layout</li><li>Room</li><li>Hilt</li><li>Material 3</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <article class="app-showcase" aria-labelledby="neoglide-title">
-      <div class="app-intro">
-        <h3 id="neoglide-title">Neo Glide Launcher</h3>
-        <p class="status">personal project</p>
-        <p>An Android home screen with widgets, app categories, search suggestions, and a hidden-app selection screen.</p>
+  <!-- CONTACT -->
+  <section class="block" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2 id="contact-title">Get in touch.</h2>
+          <p>Based in Tokyo, Japan. Always happy to talk about Android development, Compose, or enterprise mobility.</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:mr.cgsamson@gmail.com">mr.cgsamson@gmail.com</a>
+          <button class="btn btn-ghost" id="copy-email" type="button" data-email="mr.cgsamson@gmail.com">Copy email</button>
+          <a class="btn btn-ghost" href="https://github.com/klarkengkoy" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/clarksamson/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/klarkengkoy/klarkengkoy/raw/refs/heads/main/Samson%20CV%202026.pdf" target="_blank" rel="noopener">CV / Résumé ↗</a>
+        </div>
       </div>
-      <div class="gallery-shell">
-        <button class="gallery-arrow" type="button" data-gallery="neoglide-gallery" data-direction="-1" aria-controls="neoglide-gallery" aria-label="Previous Neo Glide Launcher screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-        <button class="gallery-arrow" type="button" data-gallery="neoglide-gallery" data-direction="1" aria-controls="neoglide-gallery" aria-label="Next Neo Glide Launcher screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      <div class="app-gallery" id="neoglide-gallery" role="group" aria-label="Neo Glide Launcher screenshots" tabindex="0">
-        <a href="assets/screenshots/neoglide launcher/showcase/01_make-it-truly-yours_left.png"><img src="assets/screenshots/neoglide launcher/showcase/01_make-it-truly-yours_left.png" width="1290" height="2796" loading="lazy" alt="Neo Glide Launcher opening panel: Make it truly yours, beside the left half of a home screen with calendar widgets."></a>
-        <a href="assets/screenshots/neoglide launcher/showcase/02_make-it-truly-yours_right.png"><img src="assets/screenshots/neoglide launcher/showcase/02_make-it-truly-yours_right.png" width="1290" height="2796" loading="lazy" alt="Continuation of the launcher home screen, showing weather and activity widgets alongside app shortcuts."></a>
-        <a href="assets/screenshots/neoglide launcher/showcase/03_switch-with-glide.png"><img src="assets/screenshots/neoglide launcher/showcase/03_switch-with-glide.png" width="1290" height="2796" loading="lazy" alt="Switch with glide panel showing the Social app category and a bottom row of category icons."></a>
-        <a href="assets/screenshots/neoglide launcher/showcase/04_made-for-your-grip.png"><img src="assets/screenshots/neoglide launcher/showcase/04_made-for-your-grip.png" width="1290" height="2796" loading="lazy" alt="Made for your grip panel showing a Productivity app grid with category icons along the right edge."></a>
-        <a href="assets/screenshots/neoglide launcher/showcase/05_keep-your-apps-close.png"><img src="assets/screenshots/neoglide launcher/showcase/05_keep-your-apps-close.png" width="1290" height="2796" loading="lazy" alt="Keep your apps close panel showing Lifestyle apps arranged toward the bottom of the screen."></a>
-        <a href="assets/screenshots/neoglide launcher/showcase/06_protect-private-apps.png"><img src="assets/screenshots/neoglide launcher/showcase/06_protect-private-apps.png" width="1290" height="2796" loading="lazy" alt="Manage Hidden Apps screen with app selection checkboxes, search, and A to Z and Recent sorting controls."></a>
-        <a href="assets/screenshots/neoglide launcher/showcase/07_search-your-way.png"><img src="assets/screenshots/neoglide launcher/showcase/07_search-your-way.png" width="1290" height="2796" loading="lazy" alt="Search your way panel showing a search field and DuckDuckGo suggestions in English and Japanese."></a>
-      </div>
-      </div>
-      <p class="personal-note">I built this because the default Pixel launcher didn’t offer the customization I wanted. I wanted a launcher I could make my own.</p>
-      <ul class="tags" aria-label="Neo Glide Launcher technology stack">
-        <li>Kotlin</li><li>Jetpack Compose</li><li>Custom Layouts</li><li>WindowManager</li><li>Play Billing</li><li>Performance</li>
-      </ul>
-      <p><a href="https://github.com/klarkengkoy/NeoGlide-Launcher" target="_blank" rel="noopener">Source on GitHub</a></p>
-    </article>
-
-    <article class="app-showcase" aria-labelledby="flashcards-title">
-      <div class="app-intro">
-        <h3 id="flashcards-title">Flashcards</h3>
-        <p class="status">personal project</p>
-        <p>A Japanese kanji study app showing lesson decks, kanji prompts, English meanings, and Japanese readings.</p>
-      </div>
-      <div class="gallery-shell">
-        <button class="gallery-arrow" type="button" data-gallery="flashcards-gallery" data-direction="-1" aria-controls="flashcards-gallery" aria-label="Previous Flashcards screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-        <button class="gallery-arrow" type="button" data-gallery="flashcards-gallery" data-direction="1" aria-controls="flashcards-gallery" aria-label="Next Flashcards screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      <div class="app-gallery" id="flashcards-gallery" role="group" aria-label="Flashcards screenshots" tabindex="0">
-        <a href="assets/screenshots/flashcards/showcase/screenshot_1_minimalist_flashcard_app.png"><img src="assets/screenshots/flashcards/showcase/screenshot_1_minimalist_flashcard_app.png" width="1290" height="2796" loading="lazy" alt="Flashcards overview showing a landscape layout with kanji lesson decks beside a card displaying Silver and its Japanese reading."></a>
-        <a href="assets/screenshots/flashcards/showcase/screenshot_2_recall.png"><img src="assets/screenshots/flashcards/showcase/screenshot_2_recall.png" width="1290" height="2796" loading="lazy" alt="Recall panel showing the My Decks list with Basic Kanji Volume 2 lessons and card counts."></a>
-        <a href="assets/screenshots/flashcards/showcase/screenshot_3_focus.png"><img src="assets/screenshots/flashcards/showcase/screenshot_3_focus.png" width="1290" height="2796" loading="lazy" alt="Focus panel showing a kanji prompt for Respect for the Aged Day and the card position, four of forty-three."></a>
-        <a href="assets/screenshots/flashcards/showcase/screenshot_4_reveal.png"><img src="assets/screenshots/flashcards/showcase/screenshot_4_reveal.png" width="1290" height="2796" loading="lazy" alt="Reveal panel showing the English meaning Respect for the Aged Day and the Japanese reading on the reverse of the card."></a>
-      </div>
-      </div>
-      <p class="personal-note">I felt awkward reading my big kanji textbook on the bus or train, so I made an app for studying during my commute. Building it myself also lets me load the study data directly instead of manually creating every kanji card in another app.</p>
-      <ul class="tags" aria-label="Flashcards technology stack">
-        <li>Kotlin</li><li>Room</li><li>Jetpack Compose</li><li>Navigation 3</li><li>Hilt</li><li>MVVM</li><li>Coroutines</li><li>Flow</li><li>Material 3</li><li>Education</li>
-      </ul>
-      <p><a href="https://github.com/klarkengkoy/Flashcards" target="_blank" rel="noopener">Source on GitHub</a></p>
-    </article>
-
-    <div class="pending-projects">
-      <article class="project-card">
-        <h3>TripTrack</h3>
-        <p class="status">personal project</p>
-        <p>Offline-first travel journal. Local persistence first, cloud sync after.</p>
-        <p>[Screenshots to add]</p>
-        <p class="personal-note">I wanted an ambitious project where I could bring together Android development and system design. It’s a way to explore a broader Android stack, though I may not publish it.</p>
-        <ul class="tags" aria-label="TripTrack technology stack"><li>Kotlin</li><li>Room</li><li>Firebase Firestore</li><li>Maps SDK</li><li>Media Storage</li><li>Offline-first</li></ul>
-        <a href="https://github.com/klarkengkoy/Trip-Track" target="_blank" rel="noopener">Source on GitHub</a>
-      </article>
-      <article class="project-card">
-        <h3>MoshiMoshi</h3>
-        <p class="status">personal project</p>
-        <p>AI chat app with real-time audio and structured conversations.</p>
-        <p>[Screenshots to add]</p>
-        <p class="personal-note">I built this so I could keep practicing Japanese conversations at home.</p>
-        <ul class="tags" aria-label="MoshiMoshi technology stack"><li>Gemini API</li><li>Real-time Audio</li><li>Kotlin Coroutines</li><li>Prompt Engineering</li></ul>
-        <a href="https://github.com/klarkengkoy/MoshiMoshi" target="_blank" rel="noopener">Source on GitHub</a>
-      </article>
-      <article class="project-card">
-        <h3>PocketDex</h3>
-        <p class="status">personal project</p>
-        <p>PokeAPI client focused on networking layers and reactive ui state.</p>
-        <p>[Screenshots to add]</p>
-        <p class="personal-note">This was my first app after returning to Android development. I’d used PokeAPI while learning Angular, so I came back to something familiar to put my earlier experience into practice and catch up with current Android practices.</p>
-        <ul class="tags" aria-label="PocketDex technology stack"><li>Retrofit</li><li>Kotlin Coroutines</li><li>MVVM</li><li>Unit Testing</li></ul>
-        <a href="https://github.com/klarkengkoy/PocketDex" target="_blank" rel="noopener">Source on GitHub</a>
-      </article>
     </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap contact-grid">
-    <div>
-      <h2>Get in touch.</h2>
-    </div>
-    <div class="contact-links">
-      <a href="mailto:mr.cgsamson@gmail.com">mr.cgsamson@gmail.com</a>
-      <a href="https://github.com/klarkengkoy" target="_blank" rel="noopener">github ↗</a>
-      <a href="https://www.linkedin.com/in/clarksamson/" target="_blank" rel="noopener">linkedin ↗</a>
-      <a href="https://github.com/klarkengkoy/klarkengkoy/raw/refs/heads/main/Samson%20CV%202026.pdf" target="_blank" rel="noopener">CV / Résumé ↗</a>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
+
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Clark Gabriel E. Samson</span>
+    <span>Tokyo, Japan</span>
   </div>
 </footer>
 
 <dialog class="image-viewer" aria-label="Full-size app screenshot">
-  <button class="viewer-close" type="button" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
-  <img alt="">
+  <div class="viewer-header">
+    <div>
+      <p class="viewer-title" id="viewer-title"></p>
+      <p class="viewer-sub" id="viewer-sub"></p>
+    </div>
+    <button class="viewer-close" type="button" aria-label="Close screenshot" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+    </button>
+  </div>
+  <div class="viewer-image-wrap">
+    <img class="viewer-img" alt="" hidden>
+    <video class="viewer-video" loop muted playsinline controls hidden></video>
+  </div>
 </dialog>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* Theme toggle */
+  const themeToggle = document.getElementById('theme-toggle');
+  const applyTheme = theme => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+  });
+
+  /* Mobile nav */
   const navToggle = document.querySelector('.nav-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   navToggle.addEventListener('click', () => {
@@ -510,58 +1918,177 @@
     mobileNav.classList.remove('is-open');
   }));
 
-  const hero = document.querySelector('.hero');
-  new ResizeObserver(() => {
-    const style = getComputedStyle(hero);
-    const height = hero.querySelector('.hero-content').getBoundingClientRect().height
-      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-    hero.style.height = `${Math.ceil(height / 40) * 40}px`;
-  }).observe(hero.querySelector('.hero-content'));
+  /* Active section nav highlight */
+  const navLinks = [...document.querySelectorAll('nav.links a')];
+  if (typeof IntersectionObserver !== 'undefined') {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
+  }
 
+  /* Copy email button */
+  const copyEmailBtn = document.getElementById('copy-email');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email;
+      const original = copyEmailBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = 'Copied';
+      } catch (e) {
+        copyEmailBtn.textContent = email;
+      }
+      setTimeout(() => { copyEmailBtn.textContent = original; }, 2200);
+    });
+  }
+
+  /* Lightbox modal (supports both image and video cards) */
   const viewer = document.querySelector('.image-viewer');
-  const viewerImage = viewer.querySelector('img');
+  const viewerImage = viewer.querySelector('.viewer-img');
+  const viewerVideo = viewer.querySelector('.viewer-video');
+  const viewerTitle = document.getElementById('viewer-title');
+  const viewerSub = document.getElementById('viewer-sub');
   viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('close', () => viewerImage.removeAttribute('src'));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    viewerImage.removeAttribute('src');
+    viewerImage.hidden = true;
+    viewerVideo.pause();
+    viewerVideo.removeAttribute('src');
+    viewerVideo.removeAttribute('poster');
+    viewerVideo.hidden = true;
+    viewerTitle.textContent = '';
+    viewerSub.textContent = '';
+  });
 
-  document.querySelectorAll('.app-gallery').forEach(gallery => {
-    gallery.addEventListener('click', event => {
-      const link = event.target.closest('a');
-      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      viewerImage.src = link.href;
-      viewerImage.alt = link.querySelector('img').alt;
+  /* Multi-video autoplay manager (respects prefers-reduced-motion) */
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cardVideos = [...document.querySelectorAll('.feature-carousel video')];
+  const tryPlay = video => {
+    video.muted = true;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+  cardVideos.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    if (reduceMotion) {
+      video.pause();
+      video.removeAttribute('autoplay');
+      return;
+    }
+    video.addEventListener('loadeddata', () => {
+      if (video.dataset.inView !== 'false') tryPlay(video);
+    });
+    video.addEventListener('canplay', () => {
+      if (video.dataset.inView !== 'false') tryPlay(video);
+    });
+    video.addEventListener('ended', () => {
+      video.currentTime = 0;
+      tryPlay(video);
+    });
+    tryPlay(video);
+  });
+  if (!reduceMotion && typeof IntersectionObserver !== 'undefined' && cardVideos.length) {
+    const videoObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.dataset.inView = String(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          tryPlay(entry.target);
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+    cardVideos.forEach(video => videoObserver.observe(video));
+  }
+
+  /* Niagara-style feature carousels */
+  document.querySelectorAll('.feature-carousel').forEach(carousel => {
+    const cards = [...carousel.querySelectorAll('.feature-card')];
+    const buttons = [...document.querySelectorAll(`[data-carousel="${carousel.id}"]`)];
+    const dotsWrap = document.querySelector(`[data-dots-for="${carousel.id}"]`);
+
+    const dots = dotsWrap ? cards.map((card, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (index === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+      dot.addEventListener('click', () => {
+        carousel.scrollTo({ left: card.offsetLeft - carousel.offsetLeft, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    }) : [];
+
+    const updateControls = () => {
+      const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+      buttons.forEach(button => {
+        const dir = Number(button.dataset.direction);
+        button.hidden = maxScroll <= 2 || (dir < 0 ? carousel.scrollLeft <= 2 : carousel.scrollLeft >= maxScroll - 2);
+        if (button.hidden && document.activeElement === button) carousel.focus({ preventScroll: true });
+      });
+      if (dots.length) {
+        let activeIdx = 0;
+        let minDist = Infinity;
+        cards.forEach((card, i) => {
+          const dist = Math.abs((card.offsetLeft - carousel.offsetLeft) - carousel.scrollLeft);
+          if (dist < minDist) { minDist = dist; activeIdx = i; }
+        });
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
+      }
+    };
+
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const dir = Number(button.dataset.direction);
+      const firstCard = cards[0];
+      const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 300;
+      carousel.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }));
+
+    carousel.addEventListener('click', event => {
+      const card = event.target.closest('.feature-card');
+      if (!card) return;
+      const isVideo = card.dataset.viewerType === 'video';
+      if (isVideo) {
+        viewerImage.hidden = true;
+        viewerImage.removeAttribute('src');
+        viewerVideo.src = card.dataset.viewerSrc;
+        if (card.dataset.viewerPoster) viewerVideo.poster = card.dataset.viewerPoster;
+        viewerVideo.hidden = false;
+        viewerVideo.play().catch(() => {});
+      } else {
+        viewerVideo.pause();
+        viewerVideo.hidden = true;
+        viewerVideo.removeAttribute('src');
+        viewerVideo.removeAttribute('poster');
+        const screenImg = card.querySelector('.phone-screen img');
+        viewerImage.src = card.dataset.viewerSrc;
+        viewerImage.alt = screenImg ? screenImg.alt : '';
+        viewerImage.hidden = false;
+      }
+      viewerTitle.textContent = card.dataset.viewerTitle || '';
+      viewerSub.textContent = card.dataset.viewerSub || '';
       viewer.showModal();
     });
-    const buttons = document.querySelectorAll(`[data-gallery="${gallery.id}"]`);
-    const updateControls = () => buttons.forEach(button => {
-      button.hidden = Number(button.dataset.direction) < 0
-        ? gallery.scrollLeft <= 1
-        : gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 1;
-      if (button.hidden && document.activeElement === button) gallery.focus({ preventScroll: true });
-    });
-    const fitGallery = () => {
-      const shell = gallery.parentElement;
-      const card = shell.parentElement;
-      const style = getComputedStyle(card);
-      const gap = parseFloat(getComputedStyle(gallery).columnGap);
-      const width = gallery.querySelector('a').getBoundingClientRect().width;
-      const available = card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      const count = Math.min(gallery.children.length, Math.max(1, Math.floor((available + gap) / (width + gap))));
-      const index = Math.round(gallery.scrollLeft / (width + gap));
-      shell.style.width = `${count * (width + gap) - gap}px`;
-      gallery.scrollLeft = index * (width + gap);
-      updateControls();
-    };
-    buttons.forEach(button => button.addEventListener('click', () => {
-      const step = gallery.querySelector('a').getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).columnGap);
-      gallery.scrollBy({ left: Number(button.dataset.direction) * step, behavior: 'instant' });
-    }));
-    gallery.addEventListener('scroll', updateControls, { passive: true });
-    gallery.addEventListener('load', fitGallery, true);
-    new ResizeObserver(fitGallery).observe(gallery.parentElement.parentElement);
-    fitGallery();
+
+    carousel.addEventListener('scroll', updateControls, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateControls).observe(carousel);
+    }
+    updateControls();
   });
 </script>
-
 </body>
 </html>
