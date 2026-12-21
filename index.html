@@ -315,11 +315,24 @@
       padding: 68px 0 56px;
     }
 
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px -4px rgba(24, 27, 36, 0.08);
+      font: 500 12px var(--font-mono);
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
     .hero h1 {
-      font-size: clamp(32px, 5.2vw, 60px);
+      font-size: clamp(36px, 5.8vw, 64px);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.09;
+      line-height: 1.07;
       max-width: 19ch;
     }
 
@@ -1154,10 +1167,11 @@
   <!-- HERO -->
   <section class="hero" aria-label="Introduction">
     <div class="wrap">
-      <h1>Android engineer in Tokyo, building native Kotlin apps.</h1>
-      <p class="lede">I built Android apps at Software Ventures (2019–2021) and supported Google’s Android Enterprise platform through Accenture (2021–2025). Now I study Japanese and ship personal Jetpack Compose apps.</p>
+      <p class="location-pill">Android Engineer · Tokyo, Japan</p>
+      <h1>Built Android apps.<br>Supported Android Enterprise.<br>Now back to building.</h1>
+      <p class="lede">Currently working on personal Android projects using modern tools and practices while studying Japanese.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-primary" href="#work">See the work</a>
         <a class="btn btn-ghost" href="https://github.com/klarkengkoy/klarkengkoy/raw/refs/heads/main/Samson%20CV%202026.pdf" target="_blank" rel="noopener">CV / Résumé ↗</a>
       </div>
       <div class="quick-apps" aria-label="Jump to featured apps">
@@ -1258,7 +1272,7 @@
       </div>
 
       <div class="tools-card" aria-label="Other tools I’ve worked with">
-        <p class="tools-caption">other tools i’ve worked with</p>
+        <p class="tools-caption">Other tools I’ve worked with</p>
         <ul class="tools-list">
           <li>OpenAI</li>
           <li>Anthropic</li>
@@ -1280,6 +1294,9 @@
           <li>Antigravity</li>
           <li>Codex</li>
           <li>Google AI Studio</li>
+          <li>Google Play</li>
+          <li>Google Play Console</li>
+          <li>Google Cloud</li>
           <li>Cloudflare</li>
         </ul>
       </div>
@@ -1291,7 +1308,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-title">Things I've built</h2>
-        <p>Personal Android apps built for daily use. Apps built for previous employers are proprietary and not shown here.</p>
+        <p>Recent personal Android projects built for daily use. Applications I developed for previous employers are proprietary and not shown here.</p>
       </div>
 
       <div class="flagship-list">
@@ -1774,8 +1791,8 @@
     <div class="wrap">
       <div class="contact-card">
         <div>
-          <h2 id="contact-title">Get in touch</h2>
-          <p>Based in Tokyo. Happy to talk about Android engineering, Jetpack Compose, or enterprise mobility.</p>
+          <h2 id="contact-title">Get in touch.</h2>
+          <p>Based in Tokyo, Japan. Always happy to talk about Android development, Compose, or enterprise mobility.</p>
         </div>
         <div class="contact-links">
           <a class="btn btn-primary" href="mailto:mr.cgsamson@gmail.com">mr.cgsamson@gmail.com</a>
