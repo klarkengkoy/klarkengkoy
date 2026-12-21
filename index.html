@@ -31,9 +31,9 @@
       --muted: #586070;
       --border: rgba(24, 27, 36, 0.09);
       --border-strong: rgba(24, 27, 36, 0.16);
-      --accent: #C85A32;
-      --accent-hover: #B24A24;
-      --accent-soft: rgba(200, 90, 50, 0.11);
+      --accent: #B54B25;
+      --accent-hover: #9E3E1D;
+      --accent-soft: rgba(181, 75, 37, 0.11);
       --teal: #2B6B62;
       --teal-soft: rgba(43, 107, 98, 0.10);
 
@@ -323,31 +323,11 @@
       padding: 68px 0 56px;
     }
 
-    .location-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px -4px rgba(24, 27, 36, 0.08);
-      font: 500 12px var(--font-mono);
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-    .location-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
     .hero h1 {
-      font-size: clamp(36px, 5.8vw, 64px);
+      font-size: clamp(32px, 5.2vw, 60px);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.07;
+      line-height: 1.09;
       max-width: 19ch;
     }
 
@@ -386,6 +366,10 @@
       background: var(--accent);
       color: #FFFFFF;
       box-shadow: var(--shadow-btn);
+    }
+    html[data-theme="dark"] .btn-primary,
+    html[data-theme="dark"] .btn-primary:hover {
+      color: #181B24;
     }
     .btn-primary:hover {
       background: var(--accent-hover);
@@ -572,75 +556,37 @@
       list-style: none;
     }
     .pill-list li {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
       font-size: 13px;
       font-weight: 500;
       color: var(--ink);
     }
 
-    /* ---------- RETAINED TOOLS / PLATFORM MARQUEE ---------- */
-    .companion-strip {
+    /* ---------- OTHER TOOLS ---------- */
+    .tools-card {
       margin-top: 20px;
-      padding: 24px 0 26px;
+      padding: 22px 28px;
       border-radius: 24px;
       background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
-      overflow: hidden;
     }
-    .tech-strip-caption {
-      font: 500 13px var(--font-mono);
-      color: var(--muted);
-      margin: 0 0 20px;
-      text-align: center;
-      padding: 0 24px;
+    .tools-caption {
+      font: 500 12px var(--font-mono);
+      color: var(--teal);
+      margin: 0 0 12px;
     }
-    .marquee-viewport {
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    }
-    .companion-track {
+    .tools-list {
       display: flex;
-      width: max-content;
-      animation: tech-scroll 68s linear infinite;
-    }
-    .companion-strip:hover .companion-track,
-    .companion-strip:focus-within .companion-track {
-      animation-play-state: paused;
-    }
-    .companion-group {
-      display: flex;
-      align-items: center;
-      gap: 44px;
-      padding-right: 44px;
-    }
-    .tech-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      white-space: nowrap;
-      font: 500 13px var(--font-mono);
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      font-size: 14px;
       color: var(--muted);
-    }
-    .tech-logo {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      flex: none;
-      filter: var(--logo-filter);
-    }
-    .tech-item > svg.tech-logo {
-      fill: currentColor;
-      filter: none;
-      color: var(--ink);
-      opacity: 0.78;
-    }
-    @keyframes tech-scroll {
-      to { transform: translateX(-50%); }
     }
 
     /* ---------- WORK / FLAGSHIP SHOWCASES ---------- */
@@ -906,12 +852,6 @@
       object-fit: cover;
     }
 
-    /* ---------- STAGING TEASER STRIP (POCKETDEX) ---------- */
-    .teaser-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
     .feature-card--wide {
       flex: 0 0 500px;
     }
@@ -969,20 +909,26 @@
     .carousel-dots {
       display: flex;
       justify-content: center;
-      gap: 7px;
-      margin-top: 12px;
+      gap: 4px;
+      margin-top: 8px;
     }
     .carousel-dot {
-      width: 8px;
-      height: 8px;
+      position: relative;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
       border: none;
       padding: 0;
       background: var(--border-strong);
       transition: width 0.22s var(--ease-spring), background-color 0.2s ease;
     }
+    .carousel-dot::after {
+      content: "";
+      position: absolute;
+      inset: -10px -6px;
+    }
     .carousel-dot.is-active {
-      width: 22px;
+      width: 24px;
       background: var(--accent);
     }
 
@@ -1012,10 +958,9 @@
     .tags li {
       font: 500 12px var(--font-mono);
       color: var(--muted);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
     }
 
     /* ---------- MORE ENGINEERING WORK ---------- */
@@ -1024,63 +969,6 @@
       font-size: 20px;
       font-weight: 700;
       color: var(--ink);
-    }
-    .secondary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .secondary-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding: 26px;
-      border-radius: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease;
-    }
-    .secondary-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
-    .secondary-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .secondary-app-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .secondary-app-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex: none;
-    }
-    .secondary-card h3 {
-      font-size: 21px;
-      font-weight: 800;
-    }
-    .secondary-card p.secondary-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    .secondary-card .tags {
-      margin-top: auto;
-    }
-    .secondary-card-link {
-      font-size: 14px;
-      font-weight: 600;
-      align-self: flex-start;
     }
 
     /* ---------- CONTACT ---------- */
@@ -1111,10 +999,6 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-    }
-    .copy-feedback {
-      font: 500 12px var(--font-mono);
-      color: var(--teal);
     }
 
     /* ---------- FOOTER ---------- */
@@ -1208,8 +1092,6 @@
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 900px) {
       .skills-grid { grid-template-columns: 1fr; }
-      .secondary-grid { grid-template-columns: 1fr; }
-      .teaser-grid { grid-template-columns: 1fr; }
       .carousel-arrow[data-direction="-1"] { left: 6px; }
       .carousel-arrow[data-direction="1"] { right: 6px; }
     }
@@ -1241,22 +1123,6 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
       }
-      .marquee-viewport {
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-      .companion-track {
-        animation: none;
-        width: auto;
-        justify-content: center;
-      }
-      .companion-group {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 18px 28px;
-        padding: 0 20px;
-      }
-      .companion-group[aria-hidden="true"] { display: none; }
     }
   </style>
 </head>
@@ -1296,11 +1162,10 @@
   <!-- HERO -->
   <section class="hero" aria-label="Introduction">
     <div class="wrap">
-      <p class="location-pill"><span class="location-dot" aria-hidden="true"></span>Android Engineer · Tokyo, Japan</p>
-      <h1>Built Android apps.<br>Supported Android Enterprise.<br>Now back to building.</h1>
-      <p class="lede">Currently working on personal Android projects using modern tools and practices while studying Japanese.</p>
+      <h1>Android engineer in Tokyo, building native Kotlin apps.</h1>
+      <p class="lede">I built Android apps at Software Ventures (2019–2021) and supported Google’s Android Enterprise platform through Accenture (2021–2025). Now I study Japanese and ship personal Jetpack Compose apps.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-primary" href="#work">See my work</a>
         <a class="btn btn-ghost" href="https://github.com/klarkengkoy/klarkengkoy/raw/refs/heads/main/Samson%20CV%202026.pdf" target="_blank" rel="noopener">CV / Résumé ↗</a>
       </div>
       <div class="quick-apps" aria-label="Jump to featured apps">
@@ -1400,64 +1265,31 @@
         </div>
       </div>
 
-      <div class="companion-strip" role="group" aria-label="Other tools I’ve worked with. Focus or hover to pause animation." tabindex="0">
-        <p class="tech-strip-caption">Other tools I’ve worked with</p>
-        <div class="marquee-viewport">
-          <div class="companion-track" id="tools-track">
-            <div class="companion-group">
-              <span class="tech-item"><img class="tech-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/OpenAI_logo_2025_(symbol).svg" width="22" height="22" alt="">OpenAI</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" width="22" height="22" alt="">Anthropic</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google Gemini</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Gemini Notebook</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/githubcopilot" width="22" height="22" alt="">GitHub Copilot</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/github" width="22" height="22" alt="">GitHub</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/gitlab" width="22" height="22" alt="">GitLab</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="22" height="22" alt="">Visual Studio Code</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/angular" width="22" height="22" alt="">Angular</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/postman" width="22" height="22" alt="">Postman</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Stitch</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Flow</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Workspace</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/opencode" width="22" height="22" alt="">OpenCode</span>
-              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 6 10-1M6 8l5 8m7-9-5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Graphify</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/obsidian" width="22" height="22" alt="">Obsidian</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/n8n" width="22" height="22" alt="">n8n</span>
-              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 20h3.2l1.7-3.8h6.2l1.7 3.8H20L12 3Zm-1.8 10.4L12 9.1l1.8 4.3h-3.6Z"/></svg>Antigravity</span>
-              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.2 5l-2.4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codex</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google AI Studio</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play Console</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlecloud" width="22" height="22" alt="">Google Cloud</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/cloudflare" width="22" height="22" alt="">Cloudflare</span>
-            </div>
-            <div class="companion-group" aria-hidden="true">
-              <span class="tech-item"><img class="tech-logo" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/OpenAI_logo_2025_(symbol).svg" width="22" height="22" alt="">OpenAI</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" width="22" height="22" alt="">Anthropic</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google Gemini</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Gemini Notebook</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/githubcopilot" width="22" height="22" alt="">GitHub Copilot</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/github" width="22" height="22" alt="">GitHub</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/gitlab" width="22" height="22" alt="">GitLab</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="22" height="22" alt="">Visual Studio Code</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/angular" width="22" height="22" alt="">Angular</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/postman" width="22" height="22" alt="">Postman</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Stitch</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Flow</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/google" width="22" height="22" alt="">Google Workspace</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/opencode" width="22" height="22" alt="">OpenCode</span>
-              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 6 10-1M6 8l5 8m7-9-5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Graphify</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/obsidian" width="22" height="22" alt="">Obsidian</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/n8n" width="22" height="22" alt="">n8n</span>
-              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 20h3.2l1.7-3.8h6.2l1.7 3.8H20L12 3Zm-1.8 10.4L12 9.1l1.8 4.3h-3.6Z"/></svg>Antigravity</span>
-              <span class="tech-item"><svg class="tech-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.2 5l-2.4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codex</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" width="22" height="22" alt="">Google AI Studio</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googleplay" width="22" height="22" alt="">Google Play Console</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/googlecloud" width="22" height="22" alt="">Google Cloud</span>
-              <span class="tech-item"><img class="tech-logo" src="https://cdn.simpleicons.org/cloudflare" width="22" height="22" alt="">Cloudflare</span>
-            </div>
-          </div>
-        </div>
+      <div class="tools-card" aria-label="Other tools I’ve worked with">
+        <p class="tools-caption">other tools i’ve worked with</p>
+        <ul class="tools-list">
+          <li>OpenAI</li>
+          <li>Anthropic</li>
+          <li>Google Gemini</li>
+          <li>Gemini Notebook</li>
+          <li>GitHub Copilot</li>
+          <li>GitHub</li>
+          <li>GitLab</li>
+          <li>Visual Studio Code</li>
+          <li>Angular</li>
+          <li>Postman</li>
+          <li>Google Stitch</li>
+          <li>Google Flow</li>
+          <li>Google Workspace</li>
+          <li>OpenCode</li>
+          <li>Graphify</li>
+          <li>Obsidian</li>
+          <li>n8n</li>
+          <li>Antigravity</li>
+          <li>Codex</li>
+          <li>Google AI Studio</li>
+          <li>Cloudflare</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1467,7 +1299,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-title">Things I've built</h2>
-        <p>Recent personal Android projects built for daily use. Applications I developed for previous employers are proprietary and not shown here.</p>
+        <p>Personal Android apps built for daily use. Apps built for previous employers are proprietary and not shown here.</p>
       </div>
 
       <div class="flagship-list">
@@ -1950,8 +1782,8 @@
     <div class="wrap">
       <div class="contact-card">
         <div>
-          <h2 id="contact-title">Get in touch.</h2>
-          <p>Based in Tokyo, Japan. Always happy to talk about Android development, Compose, or enterprise mobility.</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Based in Tokyo. Happy to talk about Android engineering, Jetpack Compose, or enterprise mobility.</p>
         </div>
         <div class="contact-links">
           <a class="btn btn-primary" href="mailto:mr.cgsamson@gmail.com">mr.cgsamson@gmail.com</a>
